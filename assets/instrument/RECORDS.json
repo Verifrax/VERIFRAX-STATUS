@@ -1,0 +1,5 @@
+{
+  "schema": "verifrax.host-records.v1",
+  "rule": "Byte-identical copies of files of this repository, placed where the page can read them. Change the source, then copy again.",
+  "files": []
+}
