@@ -35,5 +35,23 @@
   "completionAuthority": false,
   "provesSystemCompletion": false,
   "completionState": "AUTHORIZED_COMPLETION_PROVENANCE_OBSERVED",
-  "completionSource": "https://www.verifrax.net/data/system-completion-integrity.json"
+  "completionSource": "https://www.verifrax.net/data/system-completion-integrity.json",
+  "instrument": {
+    "markup": ".surface/host/instrument.html",
+    "stylesheets": [
+      "assets/system/system.css"
+    ],
+    "modules": [
+      "assets/instrument/host.js"
+    ],
+    "preload": [
+      "assets/system/system.js",
+      "assets/system/assets/proof.js",
+      "assets/system/assets/gate.js",
+      "assets/system/assets/layout.js",
+      "assets/system/assets/scene.js",
+      "assets/system/vendor/three.module.min.js"
+    ],
+    "contentSecurityPolicy": "default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.verifrax.net; base-uri 'none'; form-action 'none'"
+  }
 }

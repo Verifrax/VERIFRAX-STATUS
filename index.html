@@ -3,10 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; style-src-attr &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; https://*.verifrax.net; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
   <title>VERIFRAX Status</title>
   <meta name="description" content="Public status-host boundary for the VERIFRAX public perimeter. This surface presents bounded status information only. It does not issue authority, execute governed actions, verify published material, publish proof, serve archive/reference, or accept intake.">
   <link rel="canonical" href="https://status.verifrax.net/">
   <link rel="stylesheet" href="assets/surface.css">
+  <link rel="stylesheet" href="assets/system/system.css">
+  <link rel="modulepreload" href="assets/system/system.js">
+  <link rel="modulepreload" href="assets/system/assets/proof.js">
+  <link rel="modulepreload" href="assets/system/assets/gate.js">
+  <link rel="modulepreload" href="assets/system/assets/layout.js">
+  <link rel="modulepreload" href="assets/system/assets/scene.js">
+  <link rel="modulepreload" href="assets/system/vendor/three.module.min.js">
+  <script type="module" src="assets/instrument/host.js"></script>
 </head>
 <body>
   <main class="wrap">
@@ -15,6 +24,53 @@
     <p class="lead">Public status-host boundary for the VERIFRAX public perimeter. This surface presents bounded status information only. It does not issue authority, execute governed actions, verify published material, publish proof, serve archive/reference, or accept intake.</p>
     <p class="copy">Bounded public tool surface inside the VERIFRAX perimeter.</p>
     <div class="rule"></div>
+
+    <section class="instrument" id="instrument" aria-labelledby="instrument-title">
+      <nav class="system" id="system" aria-label="The hosts of the VERIFRAX system" hidden></nav>
+
+      <div class="instrument-grid">
+        <article class="card instrument-in" id="instrument-in">
+          <h2 id="instrument-title">Measure the system</h2>
+          <p class="instrument-lead" id="instrument-lead">This page asks every host of the system for its front page and for the world it draws, from your device, now. Nothing is stored.</p>
+          <div class="controls" id="instrument-controls"></div>
+          <div class="progress-bar" id="progress-bar" hidden></div>
+          <p class="error" id="instrument-error" role="alert" hidden></p>
+        </article>
+
+        <div class="instrument-window" id="window" aria-hidden="true"></div>
+
+        <article class="card instrument-out" id="instrument-out">
+          <h2 id="result-title">Measurement</h2>
+          <p id="result-empty">Nothing measured yet.</p>
+          <div class="result" id="result" aria-live="polite" hidden></div>
+        </article>
+      </div>
+
+      <article class="card paid" id="paid" hidden></article>
+
+      <details class="card audit" id="audit">
+        <summary>Projection check</summary>
+        <p id="gate-summary"></p>
+        <ul class="checks" id="gate-checks"></ul>
+        <p class="fine">Pinned projection key: <span class="mono" id="key-fingerprint"></span></p>
+        <p class="fine" id="snapshot-line"></p>
+        <p class="fine">The picture is a derived projection drawn from a signed snapshot. It is not a truth source. Nothing this page reports depends on it.</p>
+      </details>
+
+      <noscript><p class="fine">The live measurement requires JavaScript, because it is taken from your device. The last published measurement is at /perimeter/.</p></noscript>
+
+      <canvas class="world" id="stage" tabindex="0" aria-label="The VERIFRAX system in three dimensions. It fills the window behind the page, and it is the same world on every host. Drag to turn. Hold Ctrl or Command and scroll to zoom."></canvas>
+      <div class="plan" id="plan" hidden></div>
+      <div class="labels" id="labels"></div>
+      <button class="mode" id="mode" type="button" data-mode="pending" aria-controls="audit"><span class="mode-dot" aria-hidden="true"></span><span id="mode-text">CHECKING</span></button>
+      <div class="inspector" id="inspector" role="status" hidden>
+        <button class="x" id="inspector-close" type="button" aria-label="Close">×</button>
+        <p class="tag" id="inspector-kind"></p>
+        <h3 id="inspector-name"></h3>
+        <p id="inspector-text"></p>
+        <div class="inspector-actions" id="inspector-actions"></div>
+      </div>
+    </section>
 
     <section class="grid two">
       <article class="card">
@@ -51,7 +107,7 @@
         <li class="row"><span class="label">Repository</span><span class="value"><a href="https://github.com/Verifrax/VERIFRAX-STATUS">VERIFRAX-STATUS</a></span></li>
         <li class="row"><span class="label">Host class</span><span class="value"><code>tool</code></span></li>
         <li class="row"><span class="label">Surface role</span><span class="value"><code>status</code></span></li>
-        <li class="row"><span class="label">Projection source</span><span class="value"><code>VERIFRAX-SURFACE@c8797ad02030</code></span></li>
+        <li class="row"><span class="label">Projection source</span><span class="value"><code>VERIFRAX-SURFACE@2524dac04bf3</code></span></li>
       </ul>
       <p class="note">Form comes from the surface authority. Host purpose and content stay owned by the host repository.</p>
     </section>

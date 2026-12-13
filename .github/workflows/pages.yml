@@ -52,8 +52,9 @@ jobs:
           set -euo pipefail
           rm -rf dist
           mkdir -p dist
-          cp public/index.html dist/index.html
-          cp public/404.html dist/404.html
+          cp index.html dist/index.html
+          cp 404.html dist/404.html
+          cp -R assets dist/assets
           cp public/CNAME dist/CNAME
           cp -R surface-system dist/surface-system
           cp -R data dist/data
@@ -73,6 +74,8 @@ jobs:
           test -f dist/index.html
           test -f dist/404.html
           test -f dist/CNAME
+          test -f dist/assets/instrument/host.js
+          python3 .surface/vendor/scripts/system_manifest.py --check dist/assets/system
           test -f dist/surface-system/shell/base.css
           test -f dist/system/index.html
           test -f dist/system-control.json
