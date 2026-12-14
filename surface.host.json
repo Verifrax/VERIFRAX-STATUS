@@ -5,6 +5,11 @@
   "role": "status",
   "title": "VERIFRAX Status",
   "description": "Public status-host boundary for the VERIFRAX public perimeter. This surface presents bounded status information only. It does not issue authority, execute governed actions, verify published material, publish proof, serve archive/reference, or accept intake.",
+  "entry": {
+    "headline": "Is VERIFRAX up? Measure it yourself.",
+    "promise": "This page asks every host of the system for its front page, from your device, now. You see what answers and how fast. Nothing is stored.",
+    "audience": "For anyone who depends on the system and wants more than a green badge."
+  },
   "deployMode": "static-root",
   "adjacentHosts": {
     "Root": "https://www.verifrax.net",
